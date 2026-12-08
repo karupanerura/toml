@@ -2,6 +2,10 @@ Revision history for Perl extension TOML
 
 {{$NEXT}}
 
+    - Replace the outdated FSF postal address in the LICENSE file with the
+      current GPL-2.0 text published by the FSF. (thanks to Michal Josef Spacek)
+
+
 0.97 2016-03-20T01:40:44Z
 
     - Don't escape forward slash. (thanks to Vickenty)
