@@ -1,5 +1,5 @@
 name    = "TOML"
-badges  = ["travis"]
+badges = ["github-actions/test.yml"]
 license = "gpl_2"
 
 # Module::Build::Tiny
