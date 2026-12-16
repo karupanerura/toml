@@ -33,7 +33,7 @@ sub _to_toml {
     if (ref $stuff eq 'HASH') {
         my $res = '';
         my @keys = sort keys %$stuff;
-        for my $key (grep { ref $stuff->{$_} ne 'HASH' } @keys) {
+        for my $key (grep { ref $stuff->{$_} ne 'HASH' && !_is_array_of_tables($stuff->{$_}) } @keys) {
             my $val = $stuff->{$key};
             $res .= "$key = " . _serialize($val) . "\n";
         }
@@ -43,10 +43,22 @@ sub _to_toml {
             $res .= sprintf("[%s]\n", join(".", @_NAMESPACE));
             $res .= _to_toml($val);
         }
+        for my $key (grep { _is_array_of_tables($stuff->{$_}) } @keys) {
+            local @_NAMESPACE = (@_NAMESPACE, $key);
+            for my $val (@{ $stuff->{$key} }) {
+                $res .= sprintf("[[%s]]\n", join(".", @_NAMESPACE));
+                $res .= _to_toml($val);
+            }
+        }
         return $res;
     } else {
         croak("You cannot convert non-HashRef values to TOML");
     }
+}
+
+sub _is_array_of_tables {
+    my $value = shift;
+    return ref $value eq 'ARRAY' && @$value && !grep { ref $_ ne 'HASH' } @$value;
 }
 
 sub _serialize {
