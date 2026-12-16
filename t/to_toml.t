@@ -73,6 +73,45 @@ test(
 path = "foo/bar"
 ...
 
+test(
+    +{
+        suites => [
+            {
+                name => 'msvc',
+            },
+        ],
+    }
+, <<'...', 'array of tables (#3)');
+[[suites]]
+name = "msvc"
+...
+
+test(
+    +{
+        title => 'x',
+        foo   => { bar => 1 },
+        suites => [
+            {
+                name => 'msvc',
+                opts => { debug => 1 },
+            },
+            {
+                name => 'gcc',
+            },
+        ],
+    }
+, <<'...', 'array of tables with sub-tables');
+title = "x"
+[foo]
+bar = 1
+[[suites]]
+name = "msvc"
+[suites.opts]
+debug = 1
+[[suites]]
+name = "gcc"
+...
+
 done_testing;
 
 sub test {
